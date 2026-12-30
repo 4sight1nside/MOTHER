@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MOTHER • Picture radio</title><link rel=stylesheet href=style.css>
+<header><b><i>✦</i> MOTHER</b><span>OPEN-LLM-VTUBER &nbsp; / &nbsp; 4.0</span><button id=check>Checking Ollama…</button></header>
+<main>
+<aside><div id=stage>
+<div class=brand>✦ &nbsp; PYRAMID BAKTI &nbsp; / &nbsp; AI HOST</div>
+<img id=visual hidden alt="Selected topic">
+<div id=rigbox></div><div id=actors></div><div id=byline></div>
+<div id=sub>Ready for a story?</div>
+</div><button id=clean>Stage only · H</button> <button id=pop>Open OBS window ↗</button></aside>
+<section>
+<div class=heading><h1>Host studio</h1><button id=demo>▷ &nbsp; Play demo</button></div>
+<div class=heading><h3>Choose your host</h3><label>＋ Custom face<input id=custom type=file accept="image/png,image/jpeg,image/webp" hidden></label></div>
+<div class="row source"><select aria-label="Avatar engine" id=rig><option value="">Built-in portraits</option></select><button id=rescan>Scan Live2D</button></div>
+<div id=rigmsg></div>
+<div id=rigtools hidden><label>Expression<select id=expression></select></label><label>Zoom<input type=range id=zoom min=75 max=285 value=145></label><label>Height<input type=range id=height min=-50 max=50 value=12></label></div>
+<div id=hosts></div><div id=desc></div>
+<div class=row><label id=drop>＋ &nbsp; Add a picture<input id=file type=file accept="image/png,image/jpeg,image/webp" hidden></label><button id=remove hidden>Remove</button></div>
+<textarea id=notes maxlength=1800 placeholder="Add a topic, story or verified product details. Or paste a script and choose Loop script."></textarea>
+<details><summary>Image description &nbsp; · &nbsp; review or edit</summary><textarea id=description placeholder="Analyse a picture or enter your own description."></textarea><button id=analyse>Analyse picture</button></details>
+
+<div class=grid><label>Mood<select id=mood><option>Friendly</option><option>Laughing</option><option>Focused</option><option>Rotate</option><option selected>AI emotion</option></select></label><label>Camera<select id=view><option>Portrait</option><option>Close-up</option><option>Trio</option><option>Auto cut</option></select></label><label>Language<select id=lang><option value=ms>Bahasa Melayu</option><option value=en>English</option></select></label></div>
+<div class=pair><label>Commentary engine<select id=engine><option value="local">Local Ollama</option><option value="server">Open-LLM-VTuber server</option></select></label><label>Local Ollama model<input id=model value="gemma3:4b" list=models><datalist id=models></datalist></label><label>Voice<select id=voice></select></label></div>
+<div id=engineInfo hidden>Connects to your running server at 127.0.0.1:12393. It receives the description and notes. Use Server audio to hear its TTS. Check the server’s cloud and tool settings before sharing private content.</div>
+<div class=row><button id=start>▶ &nbsp; Start AI</button><button id=script>Loop script</button><button id=pause disabled>Pause</button><button id=stop disabled>Stop</button></div>
+<p id=status role=status>Ready</p>
+<details><summary>Speech history</summary><p>Rehearse with your notes verbatim. This mode repeats your script until stopped.</p><div id=history></div></details>
+<footer>1–9 / 0 host · Q/W/E mood · A/S/D camera · H stage · Space pause · Esc stop &nbsp; <a href=Credits.txt target=_blank>Credits</a></footer>
+</section></main><script src=app.js></script></html>

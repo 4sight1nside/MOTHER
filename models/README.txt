@@ -1,0 +1,1 @@
+Copy your own unpacked Cubism 3+ runtime folder here, e.g. models/Host/Host.model3.json with the original .moc3, textures, motions and expressions. Preserve relative paths. Only use trusted files. Refresh in Studio to detect models. PNGs alone are portraits, not Live2D rigs.

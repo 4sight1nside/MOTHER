@@ -1,0 +1,34 @@
+MOTHER Picture Radio • Pyramid Bakti
+Miko, Lumi and Ember use artwork generated for this project.
+The additional avatars use DiceBear 9.4.3 https://github.com/dicebear/dicebear
+See DiceBear-LICENSE.txt for the MIT library licence.
+Bip and Nova use Bottts by Pablo Stanley, https://bottts.com/ (free for personal and commercial use per the 9.4.3 style metadata).
+Yuzu and Boba use Fun Emoji Set by Davis Uche
+https://www.figma.com/community/file/968125295144990435
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes include custom seeds, colour palettes, expressions and alternating mouth frames.
+Keep these credits with the project. When broadcasting the emoji artwork include its credit, licence and modification notice in your show credits or a linked credits page.
+Airi, Ren and Hana use original generated portraits. Voice demo samples synthesised with eSpeak NG.
+
+OPEN-LLM-VTUBER INTEGRATION
+Independent MOTHER integration. The upstream projects do not endorse this build.
+Backend https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/tree/992309c0aa19845960228f880013d4685fde93b5
+Adapted live2d_model.py and tts_interface.py from src/open_llm_vtuber.
+Standard library logging and decoding, in-memory speech output, host emotion map.
+See upstream/LICENSE-backend.txt for copyright and MIT licence.
+
+Renderer https://github.com/Open-LLM-VTuber/Open-LLM-VTuber-Web/tree/d176e7df2366952e3bacbf12cf9a8b18a4315932
+WebSDK from src/renderer/WebSDK. See upstream/LICENSE-web.txt and the Live2D
+notices upstream/Cubism-Core.md and upstream/Cubism-Framework.md.
+Live2D Cubism Core and Framework copyright Live2D Inc. All rights reserved.
+Renderer bundle uses the original WebSDK with MOTHER bridge.ts for model selection,
+expression changes and live audio level input. Core is used as a runtime component.
+No upstream character artwork is bundled. Review the separate upstream terms
+before commercial distribution, embedding or paid hosting.
+https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html
+https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html
+
+Rebuild renderer/stage.js from MOTHER with esbuild 0.25.12 after setting SDK
+to the absolute path of the pinned web project's src/renderer/WebSDK folder
+  esbuild renderer/bridge.ts --bundle --alias:@app="$SDK/src" --alias:@framework="$SDK/Framework/src" --outfile=renderer/stage.js --legal-comments=inline
+The bundled core.js corresponds to WebSDK/Core/live2dcubismcore.min.js.
